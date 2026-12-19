@@ -1,0 +1,6 @@
+# SocietyPulse — local student MVP
+Requires Node.js 20+ and a running MongoDB server (Compass alone is not a server).
+Backend terminal: cd backend; npm install; Copy-Item .env.example .env; edit .env; npm run seed; npm run dev.
+Frontend terminal: cd frontend; npm install; npm run dev. Open http://localhost:5173.
+Use the admin credentials you set in .env. Register a resident, approve their ID in Admin > Residents using approvalStatus approved. Create staff/security from Admin > Staff (role staff or security). Copy record _id values into assignment, verification and booking forms. Staff status transitions: assigned -> in_progress -> resolved -> closed with resident OTP. Visitor passes require ID and code. Bookings use fixed one-hour slots. Invoice payments are manually recorded by admin only after offline verification.
+This is a single-society local prototype. Not production-ready. No actual Razorpay, PDF invoices, photo uploads, QR scanning, real-time notifications, password reset, polls, recurring passes, walk-in registration, provider profile collection, or multi-society tenancy. OTPs are demo codes without rate limiting. Login state is in memory; logout clears client state, not server tokens. No automated integration tests. Do not deploy with real resident data.

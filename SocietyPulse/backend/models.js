@@ -1,0 +1,11 @@
+const m = require('mongoose');
+const id = m.Schema.Types.ObjectId;
+const model = (name, fields, indexes=[]) => { const s = new m.Schema(fields,{timestamps:true}); indexes.forEach(i=>s.index(i,{unique:true})); return m.model(name,s); };
+exports.User=model('User',{name:String,email:{type:String,unique:true,required:true},passwordHash:{type:String,select:false},role:{type:String,enum:['admin','resident','staff','security']},wing:String,flatNumber:String,phone:String,approvalStatus:{type:String,default:'pending'}});
+exports.Complaint=model('Complaint',{residentId:id,assignedTo:id,category:String,description:String,priority:String,status:{type:String,default:'open'},closureOtp:{type:String,select:false},repairNotes:String});
+exports.Invoice=model('MaintenanceInvoice',{residentId:id,billingMonth:String,totalAmount:Number,dueDate:Date,paymentStatus:{type:String,default:'pending'}},[{residentId:1,billingMonth:1}]);
+exports.Pass=model('VisitorPass',{residentId:id,visitorName:String,visitorPhone:String,purpose:String,passCode:{type:String,select:false},validUntil:Date,entryTime:Date,exitTime:Date,status:{type:String,default:'approved'}});
+exports.Facility=model('Facility',{name:String,description:String,hourlyRate:Number,isActive:{type:Boolean,default:true}});
+exports.Booking=model('FacilityBooking',{facilityId:id,residentId:id,date:String,startTime:String,endTime:String,amount:Number,bookingStatus:{type:String,default:'confirmed'}},[{facilityId:1,date:1,startTime:1}]);
+exports.Notice=model('Notice',{title:String,content:String,category:String,postedBy:id});
+exports.Attendance=model('Attendance',{userId:id,entryTime:Date,exitTime:Date});
